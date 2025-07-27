@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>netstandard2.0</TargetFramework>
+        <DebugType>portable</DebugType>
+        <TargetName>$(AssemblyName).net</TargetName>
+        <DefineConstants>SERVER</DefineConstants>
+        <LangVersion>latest</LangVersion>
+        <Nullable>enable</Nullable>
+
+        <PublishDir>..\..\target\resources\rpcore\bin\server</PublishDir>
+        <SelfContained>true</SelfContained>
+        <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="CitizenFX.Core.Server" Version="1.0.10230" />
+        <PackageReference Include="Google.Protobuf" Version="3.31.1" />
+        <PackageReference Include="Grpc.Net.Client" Version="2.71.0" />
+        <PackageReference Include="Grpc.Net.Client.Web" Version="2.71.0" />
+        <PackageReference Include="Grpc.Tools" Version="2.72.0">
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+          <PrivateAssets>all</PrivateAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
+    </ItemGroup>
+  
+    <ItemGroup>
+      <Protobuf
+        Include="../../schemas/**/*.proto"
+        ProtoRoot="../../schemas/"
+        GrpcServices="Client"
+      />
+    </ItemGroup>
+
+    <Target Name="CopyFxManifest" AfterTargets="Publish">
+      <Copy SourceFiles="./fxmanifest.lua" DestinationFolder="$(PublishDir)/../.." />
+  </Target>
+</Project>

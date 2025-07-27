@@ -1,0 +1,25 @@
+services:
+  fivem-server:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    command: "config/local.cfg"
+    stdin_open: true
+    tty: true
+    env_file: .env.local
+    ports:
+      - 0.0.0.0:30120:30120/udp
+      - 0.0.0.0:30120:30120/tcp
+    volumes:
+      - ./target/resources:/opt/cfx-server-data/resources/:ro
+      - ./config/:/opt/cfx-server-data/config/:ro
+
+  # db:
+  #   image: postgres
+  #   environment:
+  #     POSTGRES_PASSWORD: example
+
+  # adminer:
+  #   image: adminer
+  #   ports:
+  #     - 8080:8080

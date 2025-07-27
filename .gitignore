@@ -1,0 +1,13 @@
+/.vs
+/config/*.overrides.cfg
+/.server
+.env
+.env.*
+!.env.example
+/.replxx_history
+cache/
+bin/
+obj/
+dist/
+target/
+generated/
