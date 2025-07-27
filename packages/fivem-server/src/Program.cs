@@ -1,4 +1,6 @@
 // using System.Net.Http;
+using System;
+using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using CitizenFX.Core;
 // using Grpc.Core;
@@ -22,20 +24,24 @@ public class Program : BaseScript
 
         // Debug.WriteLine($"Got: {res.Approved.Token}");
         Debug.WriteLine("Hello from server.");
+        Debug.WriteLine($".NET Runtime: {RuntimeInformation.FrameworkDescription}");
+        Debug.WriteLine($"OS: {RuntimeInformation.OSDescription}");
+        Debug.WriteLine($"Architecture: {RuntimeInformation.ProcessArchitecture}");
+        Debug.WriteLine($"Version: {Environment.Version}");
     }
 
     [EventHandler("playerConnecting")]
     private async void OnPlayerConnecting([FromSource] Player _player, string playerName, dynamic setKickReason, dynamic _deferrals)
     {
-        _deferrals.defer();
+        // _deferrals.defer();
         foreach (var identifier in _player.Identifiers)
         {
             Debug.WriteLine($"{identifier}");
         }
 
-        await Delay(1000);
-        _deferrals.update("test");
-        await Delay(1000);
-        _deferrals.done();
+        // await Delay(1000);
+        // _deferrals.update("test");
+        // await Delay(1000);
+        // _deferrals.done();
     }
 }

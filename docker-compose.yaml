@@ -11,7 +11,10 @@ services:
       - 0.0.0.0:30120:30120/udp
       - 0.0.0.0:30120:30120/tcp
     volumes:
-      - ./target/resources:/opt/cfx-server-data/resources/:ro
+      - ./target/resources/rpcore/:/opt/cfx-server-data/resources/rpcore/:ro
+      - ./cfx-runtime-benchmarks/js/:/opt/cfx-server-data/resources/js/:ro
+      - ./cfx-runtime-benchmarks/lua_non_oal/:/opt/cfx-server-data/resources/lua_non_oal/:ro
+      - ./cfx-runtime-benchmarks/lua_oal/:/opt/cfx-server-data/resources/lua_oal/:ro
       - ./config/:/opt/cfx-server-data/config/:ro
 
   # db:

@@ -14,23 +14,23 @@
 
     <ItemGroup>
         <PackageReference Include="CitizenFX.Core.Server" Version="1.0.10230" />
-        <PackageReference Include="Google.Protobuf" Version="3.31.1" />
+        <!-- <PackageReference Include="Google.Protobuf" Version="3.31.1" />
         <PackageReference Include="Grpc.Net.Client" Version="2.71.0" />
         <PackageReference Include="Grpc.Net.Client.Web" Version="2.71.0" />
         <PackageReference Include="Grpc.Tools" Version="2.72.0">
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
           <PrivateAssets>all</PrivateAssets>
-        </PackageReference>
+        </PackageReference> -->
         <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
     </ItemGroup>
-  
+<!--   
     <ItemGroup>
       <Protobuf
         Include="../../schemas/**/*.proto"
         ProtoRoot="../../schemas/"
         GrpcServices="Client"
       />
-    </ItemGroup>
+    </ItemGroup> -->
 
     <Target Name="CopyFxManifest" AfterTargets="Publish">
       <Copy SourceFiles="./fxmanifest.lua" DestinationFolder="$(PublishDir)/../.." />
