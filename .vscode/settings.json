@@ -4,7 +4,7 @@
         "**/.server": true,
         "**/cache": true,
         // "**/bin": true,
-        "**/dist": true,
+        // "**/dist": true,
         "**/obj": true
     }
 }

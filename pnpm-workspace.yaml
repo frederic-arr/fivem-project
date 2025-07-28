@@ -1,0 +1,6 @@
+---
+packages:
+  - packages/fivem-server
+  - packages/fivem-client
+  - packages/fivem-runtime
+  - packages/fivem-trpc

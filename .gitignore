@@ -9,5 +9,7 @@ cache/
 bin/
 obj/
 dist/
+build/
 target/
 generated/
+node_modules/

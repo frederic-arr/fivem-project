@@ -1,0 +1,21 @@
+{
+  "extends": ["@tsconfig/strictest"],
+  "include": ["src/"],
+  "exclude": ["node_modules/"],
+  "compilerOptions": {
+    "types": ["@citizenfx/client"],
+
+    "target": "es2017",
+    "useDefineForClassFields": true,
+    "module": "esnext",
+    "lib": ["ES2017"],
+
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "exactOptionalPropertyTypes": false,
+
+    "noUncheckedSideEffectImports": true
+  }
+}

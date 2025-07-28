@@ -1,0 +1,23 @@
+{
+  "name": "@rpcore/fivem-runtime",
+  "type": "module",
+  "private": true,
+  "version": "0.0.0",
+  "packageManager": "pnpm@10.5.2",
+  "main": "src/main.ts",
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@rpcore/fivem-trpc": "workspace:*",
+    "@trpc/server": "11.4.3",
+    "zod": "4.0.10"
+  },
+  "devDependencies": {
+    "@citizenfx/client": "2.0.17591-1",
+    "@tsconfig/strictest": "2.0.5",
+    "esbuild": "0.25.8",
+    "typescript": "5.8.3",
+    "vite": "7.0.6"
+  }
+}
