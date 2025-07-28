@@ -1,0 +1,10 @@
+{
+  "scripts": {
+    "dev": "pnpm run -r --filter=\\!fivem-frontend build"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

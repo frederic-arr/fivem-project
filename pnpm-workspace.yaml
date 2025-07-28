@@ -4,3 +4,4 @@ packages:
   - packages/fivem-client
   - packages/fivem-runtime
   - packages/fivem-trpc
+  - packages/fivem-frontend

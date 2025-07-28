@@ -36,6 +36,7 @@ const runtimeRouter = router({
   //   a.
   // }),
   playerPosition: publicProcedure.input(z.object()).subscription(() => {
+    console.log("rt.position.setup");
     return observable<PositionInfo>((emit) => {
       const interval = setInterval(() => {
         const ped = PlayerPedId();
@@ -62,22 +63,6 @@ const runtimeRouter = router({
       };
     });
   }),
-  // playerPosition: publicProcedure.subscription(async function* (opts) {
-  //   while (true) {
-  //     const ped = PlayerPedId();
-  //     const coords = GetEntityCoords(ped, false) as [number, number, number];
-  //     const heading = GetEntityHeading(ped);
-  //     const position = {
-  //       x: coords[0],
-  //       y: coords[1],
-  //       z: coords[2],
-  //       heading,
-  //     };
-
-  //     yield position;
-  //     await sleep(1000);
-  //   }
-  // }),
 });
 
 createNUIHandler({
