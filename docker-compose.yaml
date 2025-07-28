@@ -10,6 +10,7 @@ services:
     ports:
       - 0.0.0.0:30120:30120/udp
       - 0.0.0.0:30120:30120/tcp
+      - 0.0.0.0:3000:3000/tcp
     volumes:
       - ./packages/fivem-server/static/fxmanifest.lua:/opt/cfx-server-data/resources/rpcore/fxmanifest.lua:ro
       - ./packages/fivem-server/dist/:/opt/cfx-server-data/resources/rpcore/server/:ro

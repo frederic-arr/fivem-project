@@ -6,7 +6,7 @@ import { nuiLink } from "@rpcore/fivem-trpc/nui/client";
 const appTrpc = createTRPCClient<AppRouter>({
   links: [
     httpBatchLink({
-      url: "https://172.19.69.162:3000",
+      url: "http://127.0.0.1:3000",
     }),
   ],
 });
@@ -20,12 +20,16 @@ const runtimeTrpc = createTRPCClient<RuntimeRouter>({
   ],
 });
 
-const unsubscribe = runtimeTrpc.playerPosition.subscribe((() => {})(), {
-  onData(value) {
-    console.log("CLIENT SUBSCRIPTION", JSON.stringify(value));
-  },
-});
+const unsubscribe = runtimeTrpc.playerPosition.subscribe(
+  {},
+  {
+    onData(value) {
+      // @ts-expect-error
+      postionText.innerHTML = `x: ${Math.round(value.x * 100) / 100}, y: ${Math.round(value.y * 100) / 100}`;
+    },
+  }
+);
 
-setTimeout(() => {
-  unsubscribe.unsubscribe();
-}, 2000);
+// setTimeout(() => {
+//   unsubscribe.unsubscribe();
+// }, 2000);
