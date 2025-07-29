@@ -3,12 +3,13 @@
   "private": true,
   "version": "0.0.0",
   "packageManager": "pnpm@10.5.2",
-  "main": "src/main.ts",
   "scripts": {
     "build": "esbuild src/main.ts --bundle --platform=node --target=node16.9.1 --format=cjs --outfile=dist/fivem-server.js"
   },
+  "main": "./src/main.ts",
   "dependencies": {
-    "@trpc/server": "^11.4.3",
+    "@trpc/server": "11.4.3",
+    "@rpcore/fivem-shared": "workspace:*",
     "axios": "1.11.0"
   },
   "devDependencies": {

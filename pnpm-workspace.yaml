@@ -5,3 +5,4 @@ packages:
   - packages/fivem-runtime
   - packages/fivem-trpc
   - packages/fivem-frontend
+  - packages/fivem-shared

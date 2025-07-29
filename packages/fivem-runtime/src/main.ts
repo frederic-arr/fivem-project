@@ -1,7 +1,6 @@
 import { observable } from "@trpc/server/observable";
 import { publicProcedure, router } from "./trpc";
-import { createNUIHandler } from "@rpcore/fivem-trpc/nui/server";
-import z from "zod";
+import { createNUIHandler } from "@rpcore/fivem-shared/trpc/nui";
 
 async function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -11,37 +10,34 @@ type Vec2 = [number, number];
 type Vec3 = [number, number, number];
 
 type PositionInfo = {
-  px: number,
-  py: number,
-  pz: number,
-  vx: number,
-  vy: number,
-  vz: number,
-  heading: number,
-}
+  px: number;
+  py: number;
+  pz: number;
+  vx: number;
+  vy: number;
+  vz: number;
+  heading: number;
+};
 
 const runtimeRouter = router({
-  // playerPosition: publicProcedure.query(() => {
-  //   const ped = PlayerPedId();
-  //   const coords = GetEntityCoords(ped, false);
-  //   const heading = GetEntityHeading(ped);
-  //   return {
-  //     x: coords[0],
-  //     y: coords[1],
-  //     z: coords[2],
-  //     heading,
-  //   };
-  // }),
-  // playerPos: publicProcedure.subscription((a) => {
-  //   a.
-  // }),
-  playerPosition: publicProcedure.input(z.object()).subscription(() => {
+  currentPlayerPosition: publicProcedure.query(() => {
+    const ped = PlayerPedId();
+    const coords = GetEntityCoords(ped, false);
+    const heading = GetEntityHeading(ped);
+    return {
+      x: coords[0],
+      y: coords[1],
+      z: coords[2],
+      heading,
+    };
+  }),
+  streamPlayerPosition: publicProcedure.subscription(() => {
     console.log("rt.position.setup");
     return observable<PositionInfo>((emit) => {
       const interval = setInterval(() => {
         const ped = PlayerPedId();
         const coords = GetEntityCoords(ped, false) as Vec3;
-        const velocity = GetEntityVelocity(ped) as Vec3;;
+        const velocity = GetEntityVelocity(ped) as Vec3;
         const heading = GetEntityHeading(ped);
         const position = {
           px: coords[0],
@@ -53,9 +49,8 @@ const runtimeRouter = router({
           heading,
         };
 
-
         emit.next(position);
-      }, 50);
+      }, 1000);
 
       return () => {
         console.log("rt.position.teardown");
@@ -65,10 +60,10 @@ const runtimeRouter = router({
   }),
 });
 
-createNUIHandler({
-  router: runtimeRouter,
-  event: "fivem-runtime.rpcore.com+trpc",
-});
+// createNUIHandler({
+//   router: runtimeRouter,
+//   event: "fivem-runtime.rpcore.com+trpc",
+// });
 
 async function spawnPlayer() {
   const x = 2851.12;
@@ -76,7 +71,7 @@ async function spawnPlayer() {
   const z = 24.5554;
 
   const model = "mp_g_m_pros_01";
-  RequestModel(model)
+  RequestModel(model);
   while (!HasModelLoaded(model)) {
     await sleep(50);
   }
@@ -93,6 +88,7 @@ async function spawnPlayer() {
   ClearPlayerWantedLevel(PlayerId());
 
   freezePlayer(PlayerId(), false);
+  ShutdownLoadingScreenNui();
   ShutdownLoadingScreen();
 }
 
@@ -105,6 +101,12 @@ function freezePlayer(player: number, freeze: boolean) {
   SetPlayerInvincible(ped, freeze);
 }
 
-// spawnPlayer();
+SendLoadingScreenMessage(JSON.stringify("runtimeReady"));
+spawnPlayer();
+
+createNUIHandler({
+  router: runtimeRouter,
+  namespace: "com.rpcore.fivem.runtime",
+});
 
 export type RuntimeRouter = typeof runtimeRouter;

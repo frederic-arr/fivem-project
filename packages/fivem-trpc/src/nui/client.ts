@@ -11,7 +11,6 @@ import { AnyRouter } from "@trpc/server";
 import { observable, Observer } from "@trpc/server/observable";
 import {
   inferClientTypes,
-  tracked,
   transformResult,
   TRPCClientOutgoingMessage,
 } from "@trpc/server/unstable-core-do-not-import";

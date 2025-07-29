@@ -205,5 +205,3 @@ export function isNUIEvent(ev: MessageEvent): ev is MessageEvent<LoadingScreenEv
 
   return events.includes(ev.data?.eventName);
 }
-
-export const GAME_NAME = "Placeholder RP";
