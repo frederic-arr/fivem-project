@@ -1,21 +1,21 @@
 import { AnyRouter, TRPCError } from "@trpc/server";
 import {
-  createEventBasedHandler,
-  createEventBasedLink,
-  EventBasedHandlerOptions,
-  EventBasedLinkOptions,
+  createGenericHandler,
+  createGenericLink,
+  GenericHandlerOptions,
+  GenericLinkOptions,
   rawToRequest,
 } from "./generic";
 import { TRPCLink } from "@trpc/client";
 
 export type ENetHandlerOptions<TRouter extends AnyRouter> = {
   namespace: string;
-} & Omit<EventBasedHandlerOptions<TRouter>, "start">;
+} & Omit<GenericHandlerOptions<TRouter>, "start">;
 
 export function createENetHandler<TRouter extends AnyRouter>(
   opts: ENetHandlerOptions<TRouter>
 ) {
-  createEventBasedHandler({
+  createGenericHandler({
     ...opts,
     start(handle) {
       onNet(`${opts.namespace}.enet.trpc.request`, (raw: unknown) => {
@@ -48,12 +48,12 @@ export function createENetHandler<TRouter extends AnyRouter>(
 
 export type ENetLinkOptions = {
   namespace: string;
-} & Omit<EventBasedLinkOptions, "send" | "start">;
+} & Omit<GenericLinkOptions, "send" | "start">;
 
 export function createENetLink<TRouter extends AnyRouter>(
   opts: ENetLinkOptions
 ): TRPCLink<TRouter> {
-  return createEventBasedLink({
+  return createGenericLink({
     ...opts,
     async send(req) {
       emitNet(`${opts.namespace}.enet.trpc.request`, req);

@@ -8,7 +8,7 @@ import { observable, Observer } from "@trpc/server/observable";
 import { Request, Response } from "./schema";
 import { nanoid } from "nanoid";
 
-export type EventBasedLinkOptions = {
+export type GenericLinkOptions = {
   start: (handle: ClientHandler) => void;
   send: (req: Request) => Promise<void | Response>;
   transformer: CombinedDataTransformer;
@@ -16,8 +16,8 @@ export type EventBasedLinkOptions = {
 
 type ClientHandler = (res: Response) => Promise<void>;
 
-export function createEventBasedLink<TRouter extends AnyRouter>(
-  opts: EventBasedLinkOptions
+export function createGenericLink<TRouter extends AnyRouter>(
+  opts: GenericLinkOptions
 ): TRPCLink<TRouter> {
   const { start, send, transformer } = opts;
   const subscriptions = new Map<

@@ -2,28 +2,29 @@ import { AnyRouter, callTRPCProcedure, TRPCError } from "@trpc/server";
 import { Request, request, Response } from "./schema";
 import { isObservable, Unsubscribable } from "@trpc/server/observable";
 
-export type EventBasedHandlerOptions<TRouter extends AnyRouter> = {
+export type GenericHandlerOptions<TRouter extends AnyRouter> = {
   router: TRouter;
   start: (handle: ServerHandler) => void | Promise<void>;
 };
 
 type ServerHandler = (
   req: unknown,
-  respond: (res: unknown) => void | Promise<void>
+  respond: (res: unknown) => void | Promise<void>,
+  notify: (res: unknown) => void | Promise<void>
 ) => Promise<void>;
 
-export async function createEventBasedHandler<TRouter extends AnyRouter>(
-  opts: EventBasedHandlerOptions<TRouter>
+export async function createGenericHandler<TRouter extends AnyRouter>(
+  opts: GenericHandlerOptions<TRouter>
 ) {
   const { router, start } = opts;
   const subscriptions = new Map<string, Unsubscribable>();
 
-  const handler: ServerHandler = async (raw, respond) => {
+  const handler: ServerHandler = async (raw, respond, notify) => {
     const req = rawToRequest(opts.router, raw);
     if (req.type === "subscription.stop") {
       subscriptions.get(req.id)?.unsubscribe();
       subscriptions.delete(req.id);
-      await respond(
+      await notify(
         responseToRaw(router, {
           id: req.id,
           type: "stopped",
@@ -52,7 +53,7 @@ export async function createEventBasedHandler<TRouter extends AnyRouter>(
 
       const unsubscribe = result.subscribe({
         next(value) {
-          respond(
+          notify(
             responseToRaw(router, {
               id: req.id,
               type: "data",
@@ -64,7 +65,7 @@ export async function createEventBasedHandler<TRouter extends AnyRouter>(
           subscriptions.get(req.id)?.unsubscribe();
           subscriptions.delete(req.id);
           // TODO: emit error
-          respond(
+          notify(
             responseToRaw(router, {
               id: req.id,
               type: "stopped",
@@ -74,7 +75,7 @@ export async function createEventBasedHandler<TRouter extends AnyRouter>(
         complete() {
           subscriptions.get(req.id)?.unsubscribe();
           subscriptions.delete(req.id);
-          respond(
+          notify(
             responseToRaw(router, {
               id: req.id,
               type: "stopped",

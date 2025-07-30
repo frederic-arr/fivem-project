@@ -60,11 +60,6 @@ const runtimeRouter = router({
   }),
 });
 
-// createNUIHandler({
-//   router: runtimeRouter,
-//   event: "fivem-runtime.rpcore.com+trpc",
-// });
-
 async function spawnPlayer() {
   const x = 2851.12;
   const y = 1467.5;

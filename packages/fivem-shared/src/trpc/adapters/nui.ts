@@ -1,42 +1,40 @@
 import { AnyRouter, TRPCError } from "@trpc/server";
 import {
-  createEventBasedHandler,
-  createEventBasedLink,
-  EventBasedHandlerOptions,
-  EventBasedLinkOptions,
+  createGenericHandler,
+  createGenericLink,
+  GenericHandlerOptions,
+  GenericLinkOptions,
   rawToRequest,
 } from "./generic";
 import { TRPCLink } from "@trpc/client";
 
+const NUI_REQUEST = "trpc.nui.request";
+const NUI_EVENT = "trpc.nui.event";
+
 export type NUIHandlerOptions<TRouter extends AnyRouter> = {
   namespace: string;
-} & Omit<EventBasedHandlerOptions<TRouter>, "start">;
+} & Omit<GenericHandlerOptions<TRouter>, "start">;
 
 export function createNUIHandler<TRouter extends AnyRouter>(
   opts: NUIHandlerOptions<TRouter>
 ) {
-  return createEventBasedHandler({
+  return createGenericHandler({
     ...opts,
     start(handle) {
-      RegisterNuiCallbackType(`${opts.namespace}.nui.trpc.request`);
+      RegisterNuiCallbackType(`${opts.namespace}.${NUI_REQUEST}`);
       on(
-        `__cfx_nui:${opts.namespace}.nui.trpc.request`,
+        `__cfx_nui:${opts.namespace}.${NUI_REQUEST}`,
         (raw: unknown, cb: (data: any) => void) => {
           try {
             const req = rawToRequest(opts.router, raw);
-            if (req.type === "subscription") {
-              handle(req, (res) => {
-                SendNuiMessage(
-                  JSON.stringify({
-                    type: `${opts.namespace}.nui.trpc.event`,
-                    res,
-                  })
-                );
-              });
-              return;
-            }
-
-            handle(req, cb);
+            handle(req, cb, (res) => {
+              SendNuiMessage(
+                JSON.stringify({
+                  type: `${opts.namespace}.${NUI_EVENT}`,
+                  res,
+                })
+              );
+            });
           } catch (err) {
             console.log(err);
             if (err instanceof TRPCError) {
@@ -55,16 +53,16 @@ export function createNUIHandler<TRouter extends AnyRouter>(
 export type NUILinkOptions = {
   resource: string;
   namespace: string;
-} & Omit<EventBasedLinkOptions, "send" | "start">;
+} & Omit<GenericLinkOptions, "send" | "start">;
 
 export function createNUILink<TRouter extends AnyRouter>(
   opts: NUILinkOptions
 ): TRPCLink<TRouter> {
-  return createEventBasedLink({
+  return createGenericLink({
     ...opts,
     async send(req) {
       return await fetch(
-        `https://${opts.resource}/${opts.namespace}.nui.trpc.request`,
+        `https://${opts.resource}/${opts.namespace}.${NUI_REQUEST}`,
         {
           method: "POST",
           headers: {
@@ -78,7 +76,7 @@ export function createNUILink<TRouter extends AnyRouter>(
       function onMessage(ev: MessageEvent) {
         if (ev.origin !== "nui://game") return;
         if (typeof ev.data !== "object") return;
-        if (ev.data.type !== `${opts.namespace}.nui.trpc.event`) return;
+        if (ev.data.type !== `${opts.namespace}.${NUI_EVENT}`) return;
 
         console.log(ev.data.res.id);
         handle(ev.data.res);
