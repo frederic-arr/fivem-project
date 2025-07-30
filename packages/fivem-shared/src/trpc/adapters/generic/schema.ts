@@ -1,4 +1,3 @@
-import { TRPCResponseMessage } from "@trpc/server/unstable-core-do-not-import";
 import {
   object,
   string,
@@ -64,8 +63,7 @@ const stoppedResponse = object({
 const errorResponse = object({
   id: string(),
   type: literal("error"),
-  code: number(),
-  data: unknown(),
+  code: string(),
   message: string(),
 });
 

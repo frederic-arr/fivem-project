@@ -6,8 +6,8 @@
 	const runtimeClient = createTRPCClient<RuntimeRouter>({
 		links: [
 			createNUILink({
-        // @ts-expect-error
-        resource: GetParentResourceName(),
+				// @ts-expect-error
+				resource: GetParentResourceName(),
 				namespace: 'com.rpcore.fivem.runtime',
 				transformer: {
 					input: {
@@ -23,9 +23,39 @@
 		]
 	});
 
-	runtimeClient.currentPlayerPosition.query().then(console.log);
-	runtimeClient.streamPlayerPosition.subscribe(void 0, {
+	// runtimeClient.currentPlayerPosition.query().then(console.log);
+	// runtimeClient.streamPlayerPosition.subscribe(void 1, {
+	// });
+	// runtimeClient.streamPlayerPosition.subscribe(void 1, {
+	// });
+
+	const unsub = runtimeClient.streamPlayerPosition.subscribe(void 1, {
+		onComplete() {
+			console.log('nui.streamPlayerPosition.complete');
+		},
+		onError(err) {
+			console.log('nui.streamPlayerPosition.error', err);
+		},
+    onStarted(opts) {
+      console.log('nui.streamPlayerPosition.started', opts);
+    },
+    onStopped() {
+      console.log('nui.streamPlayerPosition.stopped');
+    },
+    onData(value) {
+      console.log('nui.streamPlayerPosition.data', value.heading);
+    },
 	});
+  setTimeout(() => {
+    unsub.unsubscribe();
+  }, 5000);
+	// runtimeClient.streamPlayerPosition.subscribe(void 1, {
+	//   // onData(value) {
+
+	//   // },
+	// });
+	// runtimeClient.streamPlayerPosition.subscribe(void 1, {
+	// });
 </script>
 
 <!-- <script lang="ts">

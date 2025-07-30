@@ -13,8 +13,6 @@ loadscreen 'http://127.0.0.1:5173/loading'
 ui_page 'http://127.0.0.1:5173/'
 
 files {
-    'client.html',
-    'client/**/*',
     'runtime/**/*',
 }
 client_script 'runtime/fivem-runtime.js'

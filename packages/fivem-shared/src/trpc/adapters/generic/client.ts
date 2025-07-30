@@ -9,8 +9,8 @@ import { Request, Response } from "./schema";
 import { nanoid } from "nanoid";
 
 export type GenericLinkOptions = {
-  start: (handle: ClientHandler) => void;
-  send: (req: Request) => Promise<void | Response>;
+  start: (handle: ClientHandler) => Promise<void>;
+  send: (req: Request) => Promise<Response>;
   transformer: CombinedDataTransformer;
 };
 
@@ -33,24 +33,6 @@ export function createGenericLink<TRouter extends AnyRouter>(
     if (observer === undefined) return;
 
     switch (res.type) {
-      case "started": {
-        observer.next({
-          result: {
-            type: "started",
-            // test
-          },
-        });
-        break;
-      }
-      case "stopped": {
-        observer.next({
-          result: {
-            type: "stopped",
-          },
-        });
-        subscriptions.delete(res.id);
-        break;
-      }
       case "data": {
         observer.next({
           result: {
@@ -61,7 +43,6 @@ export function createGenericLink<TRouter extends AnyRouter>(
         break;
       }
       case "error": {
-        // TODO
         subscriptions.delete(res.id);
         break;
       }
@@ -74,23 +55,22 @@ export function createGenericLink<TRouter extends AnyRouter>(
     return ({ op }) => {
       return observable((observer) => {
         const id = nanoid();
-        subscriptions.set(id, observer);
+        const req: Request = {
+          id,
+          path: op.path,
+          type: op.type,
+          input: transformer.input.serialize(op.input),
+        };
+
+        subscriptions.set(req.id, observer);
 
         (async () => {
-          const req: Request = {
-            id,
-            path: op.path,
-            type: op.type,
-            input: transformer.input.serialize(op.input),
-          };
-
           const res = await send(req);
-          if (res === undefined) return;
-          handler(res);
+          await handler(res);
 
           if (res.type !== "data") return;
           observer.complete();
-          subscriptions.delete(id);
+          subscriptions.delete(req.id);
         })();
       });
     };

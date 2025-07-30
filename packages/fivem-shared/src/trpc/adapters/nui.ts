@@ -20,30 +20,20 @@ export function createNUIHandler<TRouter extends AnyRouter>(
 ) {
   return createGenericHandler({
     ...opts,
-    start(handle) {
+    async start(handle) {
       RegisterNuiCallbackType(`${opts.namespace}.${NUI_REQUEST}`);
       on(
         `__cfx_nui:${opts.namespace}.${NUI_REQUEST}`,
-        (raw: unknown, cb: (data: any) => void) => {
-          try {
-            const req = rawToRequest(opts.router, raw);
-            handle(req, cb, (res) => {
-              SendNuiMessage(
-                JSON.stringify({
-                  type: `${opts.namespace}.${NUI_EVENT}`,
-                  res,
-                })
-              );
-            });
-          } catch (err) {
-            console.log(err);
-            if (err instanceof TRPCError) {
-              // TODO: emitNet with the error
-              return;
-            }
-
-            // TODO: emitNet with 500 error
-          }
+        async (raw: unknown, cb: (data: any) => void) => {
+          const req = rawToRequest(opts.router, raw);
+          await handle(req, cb, (res) => {
+            SendNuiMessage(
+              JSON.stringify({
+                type: `${opts.namespace}.${NUI_EVENT}`,
+                res,
+              })
+            );
+          });
         }
       );
     },
@@ -72,14 +62,14 @@ export function createNUILink<TRouter extends AnyRouter>(
         }
       ).then((res) => res.json());
     },
-    start(handle) {
-      function onMessage(ev: MessageEvent) {
+
+    async start(handle) {
+      async function onMessage(ev: MessageEvent) {
         if (ev.origin !== "nui://game") return;
         if (typeof ev.data !== "object") return;
         if (ev.data.type !== `${opts.namespace}.${NUI_EVENT}`) return;
 
-        console.log(ev.data.res.id);
-        handle(ev.data.res);
+        await handle(ev.data.res);
       }
 
       window.addEventListener("message", onMessage);

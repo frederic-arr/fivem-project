@@ -1,23 +1,37 @@
-import { observable } from "@trpc/server/observable";
 import { publicProcedure, router } from "./trpc";
 import { createNUIHandler } from "@rpcore/fivem-shared/trpc/nui";
-
-async function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-type Vec2 = [number, number];
-type Vec3 = [number, number, number];
+import { Vec3, sleep, PubSub } from "@rpcore/fivem-shared";
+import { observable } from "@trpc/server/observable";
 
 type PositionInfo = {
-  px: number;
-  py: number;
-  pz: number;
-  vx: number;
-  vy: number;
-  vz: number;
+  // px: number;
+  // py: number;
+  // pz: number;
+  // vx: number;
+  // vy: number;
+  // vz: number;
   heading: number;
 };
+
+// const playerPositionPubSub = new PubSub<PositionInfo>();
+// setInterval(() => {
+//   console.log(new Date().toISOString(), "streamPlayerPosition.interval");
+//   const ped = PlayerPedId();
+//   // const coords = GetEntityCoords(ped, false) as Vec3;
+//   // const velocity = GetEntityVelocity(ped) as Vec3;
+//   const heading = GetEntityHeading(ped);
+//   const position = {
+//     // px: coords[0],
+//     // py: coords[1],
+//     // pz: coords[2],
+//     // vx: velocity[0],
+//     // vy: velocity[1],
+//     // vz: velocity[2],
+//     heading,
+//   };
+
+//   playerPositionPubSub.publish(position);
+// }, 1000);
 
 const runtimeRouter = router({
   currentPlayerPosition: publicProcedure.query(() => {
@@ -31,32 +45,31 @@ const runtimeRouter = router({
       heading,
     };
   }),
+
   streamPlayerPosition: publicProcedure.subscription(() => {
-    console.log("rt.position.setup");
-    return observable<PositionInfo>((emit) => {
+    console.log("streamPlayerPosition.setup");
+    return observable<PositionInfo>((observer) => {
+      console.log("streamPlayerPosition.observable");
       const interval = setInterval(() => {
+        console.log("streamPlayerPosition.interval");
         const ped = PlayerPedId();
-        const coords = GetEntityCoords(ped, false) as Vec3;
-        const velocity = GetEntityVelocity(ped) as Vec3;
         const heading = GetEntityHeading(ped);
         const position = {
-          px: coords[0],
-          py: coords[1],
-          pz: coords[2],
-          vx: velocity[0],
-          vy: velocity[1],
-          vz: velocity[2],
           heading,
         };
 
-        emit.next(position);
+        observer.next(position);
       }, 1000);
 
       return () => {
-        console.log("rt.position.teardown");
+        console.log("streamPlayerPosition.teardown");
         clearInterval(interval);
       };
     });
+  }),
+
+  streamPlayerPosition2: publicProcedure.subscription(() => {
+    return playerPositionPubSub.subscribe();
   }),
 });
 

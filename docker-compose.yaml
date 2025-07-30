@@ -14,8 +14,6 @@ services:
     volumes:
       - ./packages/fivem-server/static/fxmanifest.lua:/opt/cfx-server-data/resources/rpcore/fxmanifest.lua:ro
       - ./packages/fivem-server/dist/:/opt/cfx-server-data/resources/rpcore/server/:ro
-      - ./packages/fivem-client/static/client.html:/opt/cfx-server-data/resources/rpcore/client.html:ro
-      - ./packages/fivem-client/dist/:/opt/cfx-server-data/resources/rpcore/client/:ro
       - ./packages/fivem-runtime/dist/:/opt/cfx-server-data/resources/rpcore/runtime/:ro
       - ./config/:/opt/cfx-server-data/config/:ro
 

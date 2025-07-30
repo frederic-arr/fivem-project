@@ -2,26 +2,7 @@
 //   createEventBasedHandler,
 //   rawToRequest,
 // } from "@rpcore/fivem-shared/trpc/server";
-import { publicProcedure, router } from "./trpc";
-import { createENetHandler } from "@rpcore/fivem-shared/trpc/enet";
 
-type User = {
-  name: string;
-};
-
-const appRouter = router({
-  userList: publicProcedure.query(() => {
-    const users: User[] = [{ name: "Bob" }];
-    return users;
-  }),
-});
-
-createENetHandler({
-  router: appRouter,
-  namespace: "com.rpcore.fivem",
-});
-
-export type AppRouter = typeof appRouter;
 
 // on(
 //   "playerConnecting",

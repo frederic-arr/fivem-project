@@ -5,9 +5,9 @@
   "version": "0.0.0",
   "packageManager": "pnpm@10.5.2",
   "exports": {
+    ".": "./src/index.ts",
     "./trpc/generic": "./src/trpc/adapters/generic/index.ts",
-    "./trpc/nui": "./src/trpc/adapters/nui.ts",
-    "./trpc/enet": "./src/trpc/adapters/enet.ts"
+    "./trpc/nui": "./src/trpc/adapters/nui.ts"
   },
   "devDependencies": {
     "@citizenfx/client": "2.0.17591-1",

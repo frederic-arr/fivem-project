@@ -1,10 +1,9 @@
 import { AnyRouter, callTRPCProcedure, TRPCError } from "@trpc/server";
 import { Request, request, Response } from "./schema";
-import { isObservable, Unsubscribable } from "@trpc/server/observable";
 
 export type GenericHandlerOptions<TRouter extends AnyRouter> = {
   router: TRouter;
-  start: (handle: ServerHandler) => void | Promise<void>;
+  start: (handle: ServerHandler) => Promise<void>;
 };
 
 type ServerHandler = (
@@ -17,21 +16,21 @@ export async function createGenericHandler<TRouter extends AnyRouter>(
   opts: GenericHandlerOptions<TRouter>
 ) {
   const { router, start } = opts;
-  const subscriptions = new Map<string, Unsubscribable>();
 
-  const handler: ServerHandler = async (raw, respond, notify) => {
+  const handler: ServerHandler = async (raw, _respond, _notify) => {
+    const respond = (res: Response) => {
+      const _res = responseToRaw(router, res);
+      return _respond(_res);
+    };
+
+    const notify = (res: Response) => {
+      const _res = responseToRaw(router, res);
+      return _notify(_res);
+    };
+
     const req = rawToRequest(opts.router, raw);
-    if (req.type === "subscription.stop") {
-      subscriptions.get(req.id)?.unsubscribe();
-      subscriptions.delete(req.id);
-      await notify(
-        responseToRaw(router, {
-          id: req.id,
-          type: "stopped",
-        })
-      );
-      return;
-    }
+    if (req.type !== "query" && req.type !== "mutation")
+      throw new Error("not implemented");
 
     const { id, path, type, input } = req;
     const result = await callTRPCProcedure({
@@ -43,64 +42,11 @@ export async function createGenericHandler<TRouter extends AnyRouter>(
       signal: undefined,
     });
 
-    if (req.type === "subscription") {
-      if (!isObservable(result)) {
-        throw new TRPCError({
-          code: "UNSUPPORTED_MEDIA_TYPE",
-          message: `Cannot return an observable from a ${type} procedure with NUI`,
-        });
-      }
-
-      const unsubscribe = result.subscribe({
-        next(value) {
-          notify(
-            responseToRaw(router, {
-              id: req.id,
-              type: "data",
-              data: value,
-            })
-          );
-        },
-        error(_err) {
-          subscriptions.get(req.id)?.unsubscribe();
-          subscriptions.delete(req.id);
-          // TODO: emit error
-          notify(
-            responseToRaw(router, {
-              id: req.id,
-              type: "stopped",
-            })
-          );
-        },
-        complete() {
-          subscriptions.get(req.id)?.unsubscribe();
-          subscriptions.delete(req.id);
-          notify(
-            responseToRaw(router, {
-              id: req.id,
-              type: "stopped",
-            })
-          );
-        },
-      });
-
-      subscriptions.set(req.id, unsubscribe);
-      await respond(
-        responseToRaw(router, {
-          id: req.id,
-          type: "started",
-        })
-      );
-      return;
-    }
-
-    const res = responseToRaw(router, {
+    await respond({
       id,
       type: "data",
       data: result,
     });
-
-    await respond(res);
   };
 
   await start(handler);
