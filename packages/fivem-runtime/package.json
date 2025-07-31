@@ -6,12 +6,12 @@
   "packageManager": "pnpm@10.5.2",
   "main": "src/main.ts",
   "scripts": {
-    "build": "vite build"
+    "build": "vite build",
+    "dev": "vite build --watch"
   },
   "dependencies": {
     "@rpcore/fivem-server": "workspace:*",
     "@rpcore/fivem-shared": "workspace:*",
-    "@rpcore/fivem-trpc": "workspace:*",
     "@trpc/client": "11.4.3",
     "@trpc/server": "11.4.3",
     "abort-controller": "3.0.0",

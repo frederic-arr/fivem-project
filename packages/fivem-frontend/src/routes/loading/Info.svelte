@@ -1,8 +1,6 @@
 <script lang="ts">
 	import { fade } from 'svelte/transition';
-	import { GAME_NAME } from './settings';
 	import { isNUIEvent } from './utils';
-	import { onMount } from 'svelte';
 
 	let lines = $state([] as string[]);
 	let progress = $state(0);
@@ -41,46 +39,28 @@
 </script>
 
 <div
-	class="fullscreen pointer-events-none absolute top-0 flex select-none flex-col items-center justify-center space-y-6"
-	{@attach () => {
-		setTimeout(() => (showLoadingInfo = true && progress !== 1), 2000);
-	}}
+	class="align-center pointer-events-none absolute bottom-4 flex w-full select-none items-center justify-center gap-4"
+	transition:fade
 >
-	<div class="flex flex-grow flex-col items-center justify-center space-y-6">
-		<img src="/logo.svg" alt="Logo" class="w-xl h-xl object-contain" />
-		<h1 class="logo text-5xl font-bold text-white">{GAME_NAME}</h1>
-	</div>
+	<div class="loader h-6 w-6"></div>
+	<p class="text-sm tracking-widest text-neutral-400">
+		Chargement du jeu ({Math.round(progress * 100)}%)
+	</p>
 </div>
 
-{#if showLoadingInfo}
-	<div
-		class="align-center pointer-events-none absolute bottom-4 flex w-full select-none items-center justify-center gap-4"
-		transition:fade
-	>
-		<div class="loader h-6 w-6"></div>
-		<p class="text-sm tracking-widest text-neutral-400">
-			Chargement du jeu ({Math.round(progress * 100)}%)
-		</p>
-	</div>
-
-	<div class="pointer-events-none absolute bottom-14 w-full select-none" transition:fade>
-		<div class="text-gray-300">
-			<div class="text">
-				{#each lines.slice(-10) as line, i (i)}
-					<p>{line}</p>
-				{/each}
-			</div>
+<div class="pointer-events-none absolute bottom-14 w-full select-none" transition:fade>
+	<div class="text-gray-300">
+		<div class="text">
+			{#each lines.slice(-10) as line, i (i)}
+				<p>{line}</p>
+			{/each}
 		</div>
 	</div>
-{/if}
+</div>
 
 <svelte:window onmessage={handleMessage} />
 
 <style>
-	.logo {
-		font-family: 'logo-font';
-	}
-
 	.text {
 		background: linear-gradient(to top, white, transparent);
 		color: transparent;
@@ -104,7 +84,7 @@
 			conic-gradient(from 240deg at 50% 60%, var(--color-to) 120deg, #0000 0), var(--color-from);
 		background-size: 200% 200%;
 		background-repeat: no-repeat;
-		animation: l8 1.5s infinite;
+		animation: l8 calc((60s / var(--bpm)) * 2) infinite;
 	}
 
 	@keyframes l8 {

@@ -1,10 +1,14 @@
 {
   "scripts": {
-    "dev": "pnpm run -r --filter=\\!fivem-frontend build"
+    "build": "pnpm run -r --filter=\\!fivem-frontend build",
+    "dev": "concurrently 'pnpm run --filter @rpcore/fivem-frontend dev' 'pnpm run --filter @rpcore/fivem-runtime dev' 'pnpm run --filter @rpcore/fivem-server dev'"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
       "esbuild"
     ]
+  },
+  "devDependencies": {
+    "concurrently": "9.2.0"
   }
 }

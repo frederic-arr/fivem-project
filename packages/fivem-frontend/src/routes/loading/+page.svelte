@@ -1,31 +1,27 @@
 <script lang="ts">
 	import Warning from './WarningScreen.svelte';
 	import { fade } from 'svelte/transition';
-	import Logo from './LogoScreen.svelte';
-	import { isNUIEvent } from './utils';
-	import SynchronizedAudioDrop from './SynchronizedAudioDrop.svelte';
-	import { browser } from '$app/environment';
-	import { run, sleep } from '$lib/utils';
+	import Logo from './Logo.svelte';
 	import { EPILEPSY_WARNING, FICTION_WARNING } from './settings';
-
-	type Status = 'none' | 'epilepsy' | 'warning-pause' | 'fiction' | 'logo';
-	let status: Status = $state('none');
-	let showLoadingScreen = $state(true);
+	import Info from './Info.svelte';
 
 	const FADE = 600;
-	const LOGO_DELAY = 1000;
-	const LOGO_FADE = 1000;
-	const sequence: { status: Status; duration: number }[] = [
-		{ status: 'none', duration: 500 },
-		{ status: 'epilepsy', duration: 5000 },
-		{ status: 'warning-pause', duration: 1000 },
-		{ status: 'fiction', duration: 5000 },
-		{ status: 'logo', duration: LOGO_DELAY }
-	];
+	const BPM = 95;
+	const SONG = '/intro.mp3';
 
-	function handleMessage(ev: MessageEvent) {
-		if (!isNUIEvent(ev)) return;
-	}
+	const initialDelay = 0.5;
+	const warningDuration = 5;
+	const warningPause = 1;
+
+	const infoStart = 22;
+	const logoStart = 19.5;
+
+	const lastWarnEnd = logoStart - warningPause;
+	const lastWarnStart = lastWarnEnd - warningDuration;
+	const firstWarnEnd = lastWarnStart - warningPause;
+	const firstWarnStart = firstWarnEnd - warningDuration;
+
+	let currentTime = $state(firstWarnStart - initialDelay);
 </script>
 
 <svelte:head>
@@ -39,51 +35,37 @@
 	</style>
 </svelte:head>
 
+<audio src={SONG} loop autoplay bind:currentTime></audio>
+
 <div class="fullscreen">
-	{#if browser}
-		<SynchronizedAudioDrop
-			path={'/intro.mp3'}
-			dropAt={19.7}
-			introDuration={sequence.reduce((acc, s) => acc + s.duration, LOGO_FADE / 4) / 1000}
-			sequenceStartedAt={Date.now()}
-		/>
+	<div class="fullscreen background" out:fade={{ delay: 500, duration: 500 }}></div>
+
+	{currentTime}
+
+	{#if currentTime > firstWarnStart && currentTime < lastWarnEnd}
+		<div class="cursor-none select-none" transition:fade={{ duration: FADE }}>
+			<Warning>
+				{#if currentTime > firstWarnStart && currentTime < firstWarnEnd}
+					<span out:fade={{ duration: FADE }}>{EPILEPSY_WARNING}</span>
+				{:else if currentTime > lastWarnStart && currentTime < lastWarnEnd}
+					<span transition:fade={{ duration: FADE }}>{FICTION_WARNING}</span>
+				{/if}
+			</Warning>
+		</div>
 	{/if}
 
-	{#if showLoadingScreen}
-		<div class="fullscreen background" out:fade={{ delay: 500, duration: 500 }}></div>
+	{#if currentTime > logoStart}
+		<div class="cursor-none select-none" transition:fade={{ duration: FADE }}>
+			<Logo />
+		</div>
+	{/if}
 
-		<div
-			class="fullscreen p-6"
-			out:fade
-			{@attach () => {
-				run(async () => {
-					for (const seq of sequence) {
-						status = seq.status;
-						await sleep(seq.duration);
-					}
-				});
-			}}
-		>
-			{#if status === 'epilepsy' || status === 'warning-pause' || status === 'fiction'}
-				<div class="cursor-none select-none" transition:fade={{ duration: FADE }}>
-					<Warning>
-						{#if status === 'epilepsy'}
-							<span out:fade={{ duration: FADE }}>{EPILEPSY_WARNING}</span>
-						{:else if status === 'fiction'}
-							<span transition:fade={{ duration: FADE }}>{FICTION_WARNING}</span>
-						{/if}
-					</Warning>
-				</div>
-			{:else if status === 'logo'}
-				<div class="fullscreen" transition:fade={{ delay: LOGO_DELAY, duration: LOGO_FADE }}>
-					<Logo />
-				</div>
-			{/if}
+	{#if currentTime > infoStart}
+		<div class="cursor-none select-none" transition:fade={{ duration: FADE }}>
+			<Info --bpm={BPM} />
 		</div>
 	{/if}
 </div>
-
-<svelte:window onmessage={handleMessage} />
 
 <style>
 	.background {

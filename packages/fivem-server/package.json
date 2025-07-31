@@ -4,7 +4,9 @@
   "version": "0.0.0",
   "packageManager": "pnpm@10.5.2",
   "scripts": {
-    "build": "esbuild src/main.ts --bundle --platform=node --target=node16.9.1 --format=cjs --outfile=dist/fivem-server.js"
+    "_esbuild": "esbuild src/main.ts --bundle --platform=node --target=node16.9.1 --format=cjs --outfile=dist/fivem-server.js",
+    "build": "pnpm run _esbuild",
+    "dev": "pnpm run _esbuild --watch"
   },
   "main": "./src/main.ts",
   "dependencies": {

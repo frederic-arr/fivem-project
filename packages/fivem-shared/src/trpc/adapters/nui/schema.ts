@@ -75,3 +75,6 @@ export const response = discriminatedUnion("type", [
 ]);
 
 export type Response = ZodInfer<typeof response>;
+
+export const NUI_REQUEST = "trpc.nui.request";
+export const NUI_EVENT = "trpc.nui.event";
