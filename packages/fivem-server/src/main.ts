@@ -3,6 +3,7 @@
 //   rawToRequest,
 // } from "@rpcore/fivem-shared/trpc/server";
 
+import { sign } from "crypto";
 
 // on(
 //   "playerConnecting",

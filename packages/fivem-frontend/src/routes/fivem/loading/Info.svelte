@@ -1,64 +1,40 @@
 <script lang="ts">
 	import { fade } from 'svelte/transition';
-	import { isNUIEvent } from './utils';
 
-	let lines = $state([] as string[]);
-	let progress = $state(0);
-	let showLoadingInfo = $state(false);
-
-	function handleMessage(ev: MessageEvent) {
-		if (!isNUIEvent(ev)) return;
-
-		switch (ev.data.eventName) {
-			case 'onDataFileEntry': {
-				lines.push(`Chargement de ${ev.data.name}`);
-				break;
-			}
-			case 'initFunctionInvoking': {
-				lines.push(`Initialisation de ${ev.data.name}`);
-				break;
-			}
-			case 'onLogLine': {
-				lines.push(ev.data.message);
-				break;
-			}
-			case 'loadProgress': {
-				progress = ev.data.loadFraction;
-				break;
-			}
-		}
+	interface Props {
+		lines: string[];
+		progress: number;
+		waiting: boolean;
 	}
 
-	$effect(() => {
-		if (progress == 1) {
-			setTimeout(() => {
-				showLoadingInfo = false;
-			}, 2000);
-		}
-	});
+	let { lines, progress, waiting }: Props = $props();
 </script>
 
 <div
-	class="align-center pointer-events-none absolute bottom-4 flex w-full select-none items-center justify-center gap-4"
+	class="align-center pointer-events-none absolute bottom-4 flex w-screen select-none items-center justify-center gap-4"
 	transition:fade
 >
 	<div class="loader h-6 w-6"></div>
 	<p class="text-sm tracking-widest text-neutral-400">
-		Chargement du jeu ({Math.round(progress * 100)}%)
+		{#if waiting}
+			En attente du serveur...
+		{:else}
+			Chargement du jeu... ({Math.round(progress * 100)}%)
+		{/if}
 	</p>
 </div>
 
-<div class="pointer-events-none absolute bottom-14 w-full select-none" transition:fade>
-	<div class="text-gray-300">
-		<div class="text">
-			{#each lines.slice(-10) as line, i (i)}
-				<p>{line}</p>
-			{/each}
+{#if !waiting}
+	<div class="pointer-events-none absolute bottom-14 left-8 w-screen select-none" transition:fade>
+		<div class="text-gray-300">
+			<div class="text">
+				{#each lines.slice(-10) as line, i (i)}
+					<p>{line}</p>
+				{/each}
+			</div>
 		</div>
 	</div>
-</div>
-
-<svelte:window onmessage={handleMessage} />
+{/if}
 
 <style>
 	.text {

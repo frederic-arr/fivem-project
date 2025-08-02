@@ -1,3 +1,16 @@
 {
-  "recommendations": ["redhat.vscode-xml"]
+  "recommendations": [
+    "redhat.vscode-xml",
+    "svelte.svelte-vscode",
+    "aaron-bond.better-comments",
+    "docker.docker",
+    "ms-azuretools.vscode-docker",
+    "editorconfig.editorconfig",
+    "dbaeumer.vscode-eslint",
+    "tamasfe.even-better-toml",
+    "esbenp.prettier-vscode",
+    "prisma.prisma",
+    "rust-lang.rust-analyzer",
+    "foxundermoon.shell-format"
+  ]
 }

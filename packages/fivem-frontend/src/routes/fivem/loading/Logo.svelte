@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { GAME_NAME } from './settings';
+	import { GAME_NAME } from '@rpcore/fivem-shared/settings';
 </script>
 
 <div

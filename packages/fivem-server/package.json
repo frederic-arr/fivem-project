@@ -4,19 +4,19 @@
   "version": "0.0.0",
   "packageManager": "pnpm@10.5.2",
   "scripts": {
-    "_esbuild": "esbuild src/main.ts --bundle --platform=node --target=node16.9.1 --format=cjs --outfile=dist/fivem-server.js",
+    "_esbuild": "esbuild src/main.ts --bundle --platform=node --target=node22.11.0 --format=cjs --outfile=dist/fivem-server.js",
     "build": "pnpm run _esbuild",
     "dev": "pnpm run _esbuild --watch"
   },
   "main": "./src/main.ts",
   "dependencies": {
-    "@trpc/server": "11.4.3",
     "@rpcore/fivem-shared": "workspace:*",
+    "@trpc/server": "11.4.3",
     "axios": "1.11.0"
   },
   "devDependencies": {
     "@citizenfx/server": "2.0.14862-1",
-    "@tsconfig/node16": "16.1.4",
+    "@tsconfig/node22": "22.0.2",
     "@tsconfig/strictest": "2.0.5",
     "@types/node": "16.9.1",
     "esbuild": "0.25.8",

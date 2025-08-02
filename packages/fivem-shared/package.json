@@ -6,6 +6,8 @@
   "packageManager": "pnpm@10.5.2",
   "exports": {
     ".": "./src/index.ts",
+    "./settings": "./src/settings/index.ts",
+    "./*": "./src/*/index.ts",
     "./trpc/nui": "./src/trpc/adapters/nui/index.ts"
   },
   "devDependencies": {

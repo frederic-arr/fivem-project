@@ -1,14 +1,17 @@
+import { isNuiEvent } from "../nui";
+import { LOADINGSCREEN_RUNTIME_INIT_EVENT, LOADINGSCREEN_RUNTIME_READY_EVENT } from "../settings";
+
 /**
  * Triggered when the loading progress percentage is updated.
  *
  * {@link https://docs.fivem.net/docs/scripting-manual/nui-development/loading-screens/loadProgress | FiveM Documentation}
  */
 export interface LoadProgress {
-	/** The event name. */
-	readonly eventName: 'loadProgress';
+  /** The event name. */
+  readonly eventName: "loadProgress";
 
-	/** The total loading percentage as a fraction from 0 to 1 (inclusive). */
-	readonly loadFraction: number;
+  /** The total loading percentage as a fraction from 0 to 1 (inclusive). */
+  readonly loadFraction: number;
 }
 
 /**
@@ -17,11 +20,11 @@ export interface LoadProgress {
  * {@link https://docs.fivem.net/docs/scripting-manual/nui-development/loading-screens/onLogLine | FiveM Documentation}
  */
 export interface OnLogLine {
-	/** The event name. */
-	readonly eventName: 'onLogLine';
+  /** The event name. */
+  readonly eventName: "onLogLine";
 
-	/** The log message. */
-	readonly message: string;
+  /** The log message. */
+  readonly message: string;
 }
 
 /**
@@ -34,11 +37,11 @@ export interface OnLogLine {
  * {@link https://docs.fivem.net/docs/scripting-manual/nui-development/loading-screens/startDataFileEntries | FiveM Documentation}
  */
 export interface StartDataFileEntries {
-	/** The event name. */
-	readonly eventName: 'startDataFileEntries';
+  /** The event name. */
+  readonly eventName: "startDataFileEntries";
 
-	/** The amount of data file entries incoming. */
-	readonly count: number;
+  /** The amount of data file entries incoming. */
+  readonly count: number;
 }
 
 /**
@@ -47,17 +50,17 @@ export interface StartDataFileEntries {
  * {@link https://docs.fivem.net/docs/scripting-manual/nui-development/loading-screens/onDataFileEntry | FiveM Documentation}
  */
 export interface OnDataFileEntry {
-	/** The event name. */
-	readonly eventName: 'onDataFileEntry';
+  /** The event name. */
+  readonly eventName: "onDataFileEntry";
 
-	/** The name of the data file entry. */
-	readonly name: string;
+  /** The name of the data file entry. */
+  readonly name: string;
 
-	/** The type of the data file entry. */
-	readonly type: number;
+  /** The type of the data file entry. */
+  readonly type: number;
 
-	/** Whether this data file entry is new. */
-	readonly isNew: boolean;
+  /** Whether this data file entry is new. */
+  readonly isNew: boolean;
 }
 
 /**
@@ -66,11 +69,11 @@ export interface OnDataFileEntry {
  * {@link https://docs.fivem.net/docs/scripting-manual/nui-development/loading-screens/performMapLoadFunction | FiveM Documentation}
  */
 export interface PerformMapLoadFunction {
-	/** The event name. */
-	readonly eventName: 'performMapLoadFunction';
+  /** The event name. */
+  readonly eventName: "performMapLoadFunction";
 
-	/** The map index. */
-	readonly idx: number;
+  /** The map index. */
+  readonly idx: number;
 }
 
 /**
@@ -79,8 +82,8 @@ export interface PerformMapLoadFunction {
  * {@link https://docs.fivem.net/docs/scripting-manual/nui-development/loading-screens/endDataFileEntries | FiveM Documentation}
  */
 export interface EndDataFileEntries {
-	/** The event name. */
-	readonly eventName: 'endDataFileEntries';
+  /** The event name. */
+  readonly eventName: "endDataFileEntries";
 }
 
 /**
@@ -95,11 +98,11 @@ export interface EndDataFileEntries {
  * {@link https://docs.fivem.net/docs/scripting-manual/nui-development/loading-screens/startInitFunction | FiveM Documentation}
  */
 export interface StartInitFunction {
-	/** The event name. */
-	readonly eventName: 'startInitFunction';
+  /** The event name. */
+  readonly eventName: "startInitFunction";
 
-	/** The type of init functions to be invoked. */
-	readonly type: string;
+  /** The type of init functions to be invoked. */
+  readonly type: string;
 }
 
 /**
@@ -113,17 +116,17 @@ export interface StartInitFunction {
  * {@link https://docs.fivem.net/docs/scripting-manual/nui-development/loading-screens/startInitFunctionOrder | FiveM Documentation}
  */
 export interface StartInitFunctionOrder {
-	/** The event name. */
-	readonly eventName: 'startInitFunctionOrder';
+  /** The event name. */
+  readonly eventName: "startInitFunctionOrder";
 
-	/** The type of init functions to be invoked. */
-	readonly type: string;
+  /** The type of init functions to be invoked. */
+  readonly type: string;
 
-	/** The order of the init functions to be invoked. */
-	readonly order: number;
+  /** The order of the init functions to be invoked. */
+  readonly order: number;
 
-	/** The amount of init function to be invoked. */
-	readonly count: number;
+  /** The amount of init function to be invoked. */
+  readonly count: number;
 }
 
 /**
@@ -134,16 +137,16 @@ export interface StartInitFunctionOrder {
  * {@link https://docs.fivem.net/docs/scripting-manual/nui-development/loading-screens/initFunctionInvoking | FiveM Documentation}
  */
 export interface InitFunctionInvoking {
-	/** The event name. */
-	readonly eventName: 'initFunctionInvoking';
-	/** The type of init function being invoked. */
-	readonly type: string;
+  /** The event name. */
+  readonly eventName: "initFunctionInvoking";
+  /** The type of init function being invoked. */
+  readonly type: string;
 
-	/** The name of the init function. */
-	readonly name: string;
+  /** The name of the init function. */
+  readonly name: string;
 
-	/** The index of the init function. */
-	readonly idx: number;
+  /** The index of the init function. */
+  readonly idx: number;
 }
 
 /**
@@ -152,14 +155,14 @@ export interface InitFunctionInvoking {
  * {@link https://docs.fivem.net/docs/scripting-manual/nui-development/loading-screens/initFunctionInvoked | FiveM Documentation}
  */
 export interface InitFunctionInvoked {
-	/** The event name. */
-	readonly eventName: 'initFunctionInvoked';
+  /** The event name. */
+  readonly eventName: "initFunctionInvoked";
 
-	/** The type of init function that was invoked. */
-	readonly type: string;
+  /** The type of init function that was invoked. */
+  readonly type: string;
 
-	/** The name of the init function. */
-	readonly name: string;
+  /** The name of the init function. */
+  readonly name: string;
 }
 
 /**
@@ -168,40 +171,58 @@ export interface InitFunctionInvoked {
  * {@link https://docs.fivem.net/docs/scripting-manual/nui-development/loading-screens/endInitFunction | FiveM Documentation}
  */
 export interface EndInitFunction {
-	/** The event name. */
-	readonly eventName: 'endInitFunction';
+  /** The event name. */
+  readonly eventName: "endInitFunction";
 
-	/** The type of init functions that finished invoking. */
-	readonly type: string;
+  /** The type of init functions that finished invoking. */
+  readonly type: string;
+}
+
+export interface CustomRuntimeReady {
+  /** The event name. */
+  readonly eventName: typeof LOADINGSCREEN_RUNTIME_READY_EVENT;
+}
+
+export interface CustomRuntimeInit {
+  /** The event name. */
+  readonly eventName: typeof LOADINGSCREEN_RUNTIME_INIT_EVENT;
 }
 
 export type LoadingScreenEvent =
-	| LoadProgress
-	| OnLogLine
-	| StartDataFileEntries
-	| OnDataFileEntry
-	| PerformMapLoadFunction
-	| EndDataFileEntries
-	| StartInitFunction
-	| StartInitFunctionOrder
-	| InitFunctionInvoking
-	| InitFunctionInvoked
-	| EndInitFunction;
+  | LoadProgress
+  | OnLogLine
+  | StartDataFileEntries
+  | OnDataFileEntry
+  | PerformMapLoadFunction
+  | EndDataFileEntries
+  | StartInitFunction
+  | StartInitFunctionOrder
+  | InitFunctionInvoking
+  | InitFunctionInvoked
+  | EndInitFunction
+  | CustomRuntimeInit
+  | CustomRuntimeReady;
 
-export function isNUIEvent(ev: MessageEvent): ev is MessageEvent<LoadingScreenEvent> {
+export function isNuiLoadscreenEvent(
+  ev: MessageEvent
+): ev is MessageEvent<LoadingScreenEvent> {
+  if (!isNuiEvent(ev)) return false;
+
   const events = [
-    'loadProgress',
-    'onLogLine',
-    'startDataFileEntries',
-    'onDataFileEntry',
-    'performMapLoadFunction',
-    'endDataFileEntries',
-    'startInitFunction',
-    'startInitFunctionOrder',
-    'initFunctionInvoking',
-    'initFunctionInvoked',
-    'endInitFunction',
+    "loadProgress",
+    "onLogLine",
+    "startDataFileEntries",
+    "onDataFileEntry",
+    "performMapLoadFunction",
+    "endDataFileEntries",
+    "startInitFunction",
+    "startInitFunctionOrder",
+    "initFunctionInvoking",
+    "initFunctionInvoked",
+    "endInitFunction",
+    LOADINGSCREEN_RUNTIME_INIT_EVENT,
+    LOADINGSCREEN_RUNTIME_READY_EVENT,
   ];
 
-  return events.includes(ev.data?.eventName);
+  return events.includes(ev.data.eventName);
 }

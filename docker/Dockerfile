@@ -11,9 +11,9 @@ RUN tar -xf ./fx.tar.xz
 FROM scratch AS base
 WORKDIR /opt/cfx-server-data/
 COPY --from=downloader /data/alpine/ /
-COPY ./docker/entrypoint.sh ./entrypoint.sh
-RUN chmod +x entrypoint.sh
-ENTRYPOINT ["sh", "./entrypoint.sh"]
+COPY ./docker/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+ENTRYPOINT ["sh", "/entrypoint.sh"]
 
 FROM base AS local
 

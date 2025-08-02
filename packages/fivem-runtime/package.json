@@ -4,7 +4,7 @@
   "private": true,
   "version": "0.0.0",
   "packageManager": "pnpm@10.5.2",
-  "main": "src/main.ts",
+  "main": "src/index.ts",
   "scripts": {
     "build": "vite build",
     "dev": "vite build --watch"

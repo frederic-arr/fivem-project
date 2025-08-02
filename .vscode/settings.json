@@ -3,8 +3,8 @@
         ".replxx_history": true,
         "**/.server": true,
         "**/cache": true,
-        // "**/bin": true,
-        // "**/dist": true,
+        "**/bin": true,
+        "**/dist": true,
         "**/obj": true
     }
 }
