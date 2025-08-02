@@ -7,6 +7,7 @@
 		waiting: boolean;
 	}
 
+  const maxLinesShown = 10;
 	let { lines, progress, waiting }: Props = $props();
 </script>
 
@@ -28,7 +29,7 @@
 	<div class="pointer-events-none absolute bottom-14 left-8 w-screen select-none" transition:fade>
 		<div class="text-gray-300">
 			<div class="text">
-				{#each lines.slice(-10) as line, i (i)}
+				{#each lines.slice(-maxLinesShown) as line, i (i)}
 					<p>{line}</p>
 				{/each}
 			</div>

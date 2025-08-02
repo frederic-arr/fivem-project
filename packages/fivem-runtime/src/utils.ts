@@ -28,7 +28,7 @@ export function getPlayerPositionInfo(): PositionInfo {
 
 export async function spawnPlayer(
   model: string = "mp_g_m_pros_01",
-  position = { x: 2749.02, y: 1392.71, z: 24.5554, heading: 0 },
+  position = { x: -1011.84, y: -181.37, z: 37.29, heading: 0 },
   invincibilityTime = 0
 ) {
   const { x, y, z, heading } = position;

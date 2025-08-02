@@ -3,8 +3,6 @@
 //   rawToRequest,
 // } from "@rpcore/fivem-shared/trpc/server";
 
-import { sign } from "crypto";
-
 // on(
 //   "playerConnecting",
 //   (
@@ -38,3 +36,14 @@ import { sign } from "crypto";
 //   presentCard(card: string, cb?: (data: any, rawData: string) => void): void;
 //   update(message: string): void;
 // }
+
+on("weaponDamageEvent", (...args: any[]) => {
+  console.log("weaponDamageEvent", JSON.stringify(args));
+});
+
+on("startProjectileEvent", (...args: any[]) => {
+  console.log("startProjectileEvent", JSON.stringify(args));
+});
+
+console.log(GetPlayerPed("1"));
+console.log(GiveWeaponToPed(GetPlayerPed("1"), GetHashKey("WEAPON_RPG"), 1, false, false));

@@ -1,4 +1,4 @@
-import { isNuiEvent } from "../nui";
+import { isNuiBaseEvent } from "../nui";
 import { LOADINGSCREEN_RUNTIME_INIT_EVENT, LOADINGSCREEN_RUNTIME_READY_EVENT } from "../settings";
 
 /**
@@ -206,7 +206,7 @@ export type LoadingScreenEvent =
 export function isNuiLoadscreenEvent(
   ev: MessageEvent
 ): ev is MessageEvent<LoadingScreenEvent> {
-  if (!isNuiEvent(ev)) return false;
+  if (!isNuiBaseEvent(ev)) return false;
 
   const events = [
     "loadProgress",

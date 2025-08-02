@@ -11,30 +11,15 @@ createNUIHandler({
   namespace: NAMESPACE,
 });
 
-// function bench() {
-//   let sum = 0;
-//   for (let i = 0; i < 1e8; i++) {
-//     sum += i * i;
-//   }
-//   return sum;
-// }
-
-// setTimeout(() => {
-//   for (let i = 0; i < 100; i++) {
-//     console.log("Warming up", i, bench());
-//   }
-
-//   console.time("bench");
-//   bench();
-//   console.timeEnd("bench");
-// }, 2000);
-
 run(async () => {
   // await spawnPlayer();
   // while (GetPlayerSwitchState() != 12) {
   //   await sleep(50);
   // }
-  // shutdownLoadingScreen();
+  shutdownLoadingScreen();
+  SetMaxWantedLevel(0);
+  // console.log(PlayerPedId());
+  GiveWeaponToPed(PlayerPedId(), GetHashKey("WEAPON_RPG"), 100, false, false);
   // StopAudioScenes();
   // StartAudioScene("MP_CCTV_SCENE");
   // console.log(GetEntityModel(GetVehiclePedIsIn(PlayerPedId(), false)))
@@ -44,6 +29,16 @@ run(async () => {
   // SetVehicleHandlingFloat(veh, "CHandlingData", "fTractionCurveMin", 4.0)
   // console.log(GetVehicleHandlingInt(veh, "CHandlingData", "fLowSpeedTractionLossMult"))
   // MumbleSetServerAddress("127.0.0.1", 64738);
+
+  // setTimeout(() => {
+    AnimpostfxStopAll();
+    await sleep(1);
+    // AnimpostfxPlay("RemixDrone", 6000, false); // Pour "brouiller" les caméras
+    // AnimpostfxPlay("PPFilter", 6000, false); // Drunk
+    // AnimpostfxPlay("DMT_flight", 6000, false); // Drugged
+    // AnimpostfxPlay("DeathFailOut", 6000, false); // Near death
+    // AnimpostfxPlay("MP_job_load", 6000, false); // Near death
+  // }, 2000);
 });
 
 // HINT_CAM_SCENE // reduce audio by small

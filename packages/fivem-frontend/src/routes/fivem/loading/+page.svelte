@@ -5,12 +5,12 @@
 		LOADINGSCREEN_RUNTIME_INIT_EVENT,
 		LOADINGSCREEN_RUNTIME_READY_EVENT
 	} from '@rpcore/fivem-shared/settings';
-	import { run, sleep } from '@rpcore/fivem-shared';
+	import { isNuiLoadscreenEvent } from '@rpcore/fivem-shared/nui';
 	import Warning from './WarningScreen.svelte';
 	import { fade } from 'svelte/transition';
 	import Logo from './Logo.svelte';
 	import Info from './Info.svelte';
-	import { isNuiLoadscreenEvent } from '@rpcore/fivem-shared/loadscreen';
+	import { fadeValue } from '$lib';
 
 	/** Settings related to the song */
 	const BPM = 95;
@@ -32,30 +32,23 @@
 	const firstWarnStart = firstWarnEnd - warningDuration;
 
 	let currentTime = $state(firstWarnStart - initialDelay);
-	let volume = $state(1);
+	let volume = $state(0);
 	let showLoadingScreen = $state(true);
 	let loadingProgress = $state(0);
 	let loadingLines = $state([] as string[]);
 	let waitingForInit = $state(false);
 
 	let introSequenceShown = $state(false);
+  fadeValue(0, 1, LOADINGSCREEN_FADEOUT_DURATION, 100, (v) => volume = v);
+
 
 	$effect(() => {
 		introSequenceShown = introSequenceShown || currentTime > infoStart;
 	});
 
 	function shutdown() {
-		const startVolume = volume;
 		showLoadingScreen = false;
-		run(async () => {
-			const fadeDuration = LOADINGSCREEN_FADEOUT_DURATION;
-			const fadeIterations = 100;
-			const fadeChangePerIter = startVolume / fadeIterations;
-			for (let i = 0; i < fadeIterations; i += 1) {
-				volume = startVolume - fadeChangePerIter * i;
-				await sleep(fadeDuration / fadeIterations);
-			}
-		});
+    fadeValue(volume, 0, LOADINGSCREEN_FADEOUT_DURATION, 100, (v) => volume = v);
 	}
 
 	function handleMessage(ev: MessageEvent) {

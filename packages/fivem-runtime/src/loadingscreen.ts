@@ -1,5 +1,5 @@
 import { sleep } from "@rpcore/fivem-shared";
-import { CustomRuntimeReady } from "@rpcore/fivem-shared/loadscreen";
+import { CustomRuntimeReady } from "@rpcore/fivem-shared/nui";
 import {
   LOADINGSCREEN_FADEOUT_DURATION,
   LOADINGSCREEN_RUNTIME_READY_EVENT,
@@ -12,9 +12,6 @@ export async function shutdownLoadingScreen() {
     } as CustomRuntimeReady)
   );
 
-  // StopAudioScene("MP_LEADERBOARD_SCENE");
-  // BusyspinnerOff();
-  // PauseMenuDisableBusyspinner(true);
   await sleep(LOADINGSCREEN_FADEOUT_DURATION);
   ShutdownLoadingScreen();
   ShutdownLoadingScreenNui();
