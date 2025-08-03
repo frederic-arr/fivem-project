@@ -1,5 +1,5 @@
 {
-	"name": "@rpcore/fivem-frontend",
+	"name": "@rpcore/fivem-client",
 	"private": true,
 	"version": "0.0.1",
 	"type": "module",

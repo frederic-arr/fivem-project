@@ -1,4 +1,4 @@
-interface NuiEvent {
+export interface NuiEvent {
   eventName: string;
 }
 

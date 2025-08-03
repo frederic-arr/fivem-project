@@ -1,7 +1,7 @@
 {
   "scripts": {
     "build": "pnpm run -r --filter=\\!fivem-frontend build",
-    "dev": "concurrently 'pnpm run --filter @rpcore/fivem-frontend dev' 'pnpm run --filter @rpcore/fivem-runtime dev' 'pnpm run --filter @rpcore/fivem-server dev'"
+    "dev": "concurrently 'pnpm run --filter @rpcore/fivem-client dev' 'pnpm run --filter @rpcore/fivem-runtime dev' 'pnpm run --filter @rpcore/fivem-server dev'"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

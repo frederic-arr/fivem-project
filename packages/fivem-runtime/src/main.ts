@@ -12,7 +12,7 @@ createNUIHandler({
 });
 
 run(async () => {
-  // await spawnPlayer();
+  await spawnPlayer();
   // while (GetPlayerSwitchState() != 12) {
   //   await sleep(50);
   // }
@@ -31,14 +31,22 @@ run(async () => {
   // MumbleSetServerAddress("127.0.0.1", 64738);
 
   // setTimeout(() => {
-    AnimpostfxStopAll();
-    await sleep(1);
-    // AnimpostfxPlay("RemixDrone", 6000, false); // Pour "brouiller" les caméras
-    // AnimpostfxPlay("PPFilter", 6000, false); // Drunk
-    // AnimpostfxPlay("DMT_flight", 6000, false); // Drugged
-    // AnimpostfxPlay("DeathFailOut", 6000, false); // Near death
-    // AnimpostfxPlay("MP_job_load", 6000, false); // Near death
+  // AnimpostfxStopAll();
+  // await sleep(1);
+  // AnimpostfxPlay("RemixDrone", 6000, false); // Pour "brouiller" les caméras
+  // AnimpostfxPlay("PPFilter", 6000, false); // Drunk
+  // AnimpostfxPlay("DMT_flight", 6000, false); // Drugged
+  // AnimpostfxPlay("DeathFailOut", 6000, false); // Near death
+  // AnimpostfxPlay("MP_job_load", 6000, false); // Near death
   // }, 2000);
+
+  setInterval(() => {
+    SendNuiMessage(
+      JSON.stringify({
+        eventName: "worker-event",
+      })
+    );
+  }, 1000);
 });
 
 // HINT_CAM_SCENE // reduce audio by small

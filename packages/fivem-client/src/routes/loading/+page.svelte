@@ -11,9 +11,6 @@
 	import Logo from './Logo.svelte';
 	import Info from './Info.svelte';
 	import { fadeValue } from '$lib';
-	import Worker from './worker?worker';
-
-	const worker = new Worker();
 
 	/** Settings related to the song */
 	const BPM = 95;
