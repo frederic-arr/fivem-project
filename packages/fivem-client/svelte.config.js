@@ -5,13 +5,20 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 const config = {
 	preprocess: vitePreprocess(),
 	kit: {
+		alias: {
+			$assets: 'src/assets'
+		},
+		// inlineStyleThreshold: 1e12,
 		adapter: adapter({
 			pages: 'build',
 			assets: 'build',
 			fallback: undefined,
 			precompress: false,
-			strict: true,
-		})
+			strict: true
+		}),
+		output: {
+			bundleStrategy: 'inline'
+		}
 	}
 };
 

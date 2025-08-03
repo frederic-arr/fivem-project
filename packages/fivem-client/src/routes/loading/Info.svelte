@@ -41,7 +41,6 @@
 	.text {
 		background: linear-gradient(to top, white, transparent);
 		color: transparent;
-		-webkit-background-clip: text;
 		background-clip: text;
 	}
 

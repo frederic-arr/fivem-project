@@ -2,5 +2,5 @@
 packages:
   - packages/fivem-server
   - packages/fivem-runtime
-  - packages/fivem-frontend
+  - packages/fivem-client
   - packages/fivem-shared

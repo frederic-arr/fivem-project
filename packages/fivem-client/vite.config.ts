@@ -4,7 +4,8 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   build: {
-    target: "chrome103"
+    target: "chrome103",
+    assetsInlineLimit: 1e12,
   },
-	plugins: [tailwindcss(), sveltekit()]
+	plugins: [tailwindcss(), sveltekit()],
 });

@@ -2,9 +2,9 @@
     "files.exclude": {
         ".replxx_history": true,
         "**/.server": true,
-        "**/cache": true,
-        "**/bin": true,
-        "**/dist": true,
-        "**/obj": true
+        // "**/cache": true,
+        // "**/bin": true,
+        // "**/dist": true,
+        // "**/obj": true
     }
 }

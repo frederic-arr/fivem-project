@@ -11,12 +11,15 @@
 	import Logo from './Logo.svelte';
 	import Info from './Info.svelte';
 	import { fadeValue } from '$lib';
+	import Worker from './worker?worker';
+
+	const worker = new Worker();
 
 	/** Settings related to the song */
 	const BPM = 95;
-	const SONG = '/intro.mp3';
 	const infoStart = 22;
 	const logoStart = 19.5;
+	const SONG = '/intro.mp3';
 
 	const fadeDuration = 600;
 	const initialDelay = 0.5;
@@ -39,8 +42,7 @@
 	let waitingForInit = $state(false);
 
 	let introSequenceShown = $state(false);
-  fadeValue(0, 1, LOADINGSCREEN_FADEOUT_DURATION, 100, (v) => volume = v);
-
+	fadeValue(0, 1, LOADINGSCREEN_FADEOUT_DURATION, 100, (v) => (volume = v));
 
 	$effect(() => {
 		introSequenceShown = introSequenceShown || currentTime > infoStart;
@@ -48,7 +50,7 @@
 
 	function shutdown() {
 		showLoadingScreen = false;
-    fadeValue(volume, 0, LOADINGSCREEN_FADEOUT_DURATION, 100, (v) => volume = v);
+		fadeValue(volume, 0, LOADINGSCREEN_FADEOUT_DURATION, 100, (v) => (volume = v));
 	}
 
 	function handleMessage(ev: MessageEvent) {
@@ -83,10 +85,6 @@
 </script>
 
 <svelte:head>
-	<link rel="preload" href="/intro.mp3" as="audio" crossorigin="anonymous" />
-	<link rel="preload" href="/logo.svg" as="image" crossorigin="anonymous" />
-	<link rel="preload" href="/logo-font.woff2" as="font" crossorigin="anonymous" />
-
 	<style>
 		@font-face {
 			font-family: 'logo-font';

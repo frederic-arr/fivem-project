@@ -6,14 +6,14 @@ game 'gta5'
 fx_version 'cerulean'
 node_version '22'
 
-loadscreen 'http://127.0.0.1:5173/fivem/loading'
+loadscreen 'http://127.0.0.1:5173/loading'
 loadscreen_manual_shutdown 'yes'
 loadscreen_cursor 'yes'
 
-ui_page 'http://127.0.0.1:5173/fivem/ui'
+ui_page 'http://127.0.0.1:5173/game'
 
 files {
-    'runtime/**/*',
+  'runtime/**/*',
 }
 client_script 'runtime/fivem-runtime.js'
 server_script 'server/fivem-server.js'
