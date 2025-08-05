@@ -15,19 +15,24 @@ on(
     _setKickReason: (reason: string) => void,
     deferrals: Deferrals
   ) => {
-    const token = randomUUID();
-    connecting[token] = source;
-
-    console.log(getPlayerIdentifiers(source));
-    console.log(getPlayerTokens(source));
-    console.log(GetPlayerEndpoint(`${source}`));
-    console.log(GetPlayerGuid(`${source}`));
-    console.log(GetPlayerName(`${source}`));
-    deferrals.handover({
-      authToken: token,
-    });
+    console.log(JSON.stringify({ source }));
+    // deferrals.defer();
+    // const token = randomUUID();
+    // // connecting[token] = source;
+    // console.log(getPlayerIdentifiers(source));
+    // console.log(getPlayerTokens(source));
+    // console.log(GetPlayerEndpoint(`${source}`));
+    // console.log(GetPlayerGuid(`${source}`));
+    // console.log(GetPlayerName(`${source}`));
+    // deferrals.handover({
+    //   authToken: token,
+    // });
   }
 );
+
+on("playerJoining", (oldId: string) => {
+  console.log(JSON.stringify({ source, oldId }));
+});
 
 interface Deferrals {
   defer(): void;

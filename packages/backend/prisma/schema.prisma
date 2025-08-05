@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum GameSessionStatus {
+  INITIALIZED
+  ACTIVATED
+  AUTHORIZED
+}
+
+model GameSession {
+  game_session_id String @id @default(cuid(2))
+
+  status GameSessionStatus
+  tempId Int?
+  netId  Int?
+
+  validFrom  DateTime?
+  validUntil DateTime?
+
+  @@index(map: "tempIdSpan", fields: [tempId, validFrom, validUntil])
+  @@index(map: "netIdSpan", fields: [netId, validFrom, validUntil])
+}
+
+model Session {
+  session_id String @id @default(cuid(2))
+}

@@ -1,5 +1,6 @@
 ---
 packages:
+  - packages/backend
   - packages/fivem-server
   - packages/fivem-runtime
   - packages/fivem-client
